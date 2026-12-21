@@ -1,3 +1,13 @@
+---
+title: "Understanding Bash File Descriptors"
+categories:
+  - blog
+tags:
+  - stdout
+  - stderr
+  - redirection
+---
+
 # Understanding Bash File Descriptors (`stdout`, `stderr`, and `$(...)`) Step by Step
 
 When you first run redirections inside command substitution (`$(...)`), Bash can look like it is printing lines out of order. Once you picture file descriptors as sticky notes pointing to destinations—and remember _when_ Bash updates them—every single case clicks into place.
