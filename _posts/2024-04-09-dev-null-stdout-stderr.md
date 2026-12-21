@@ -10,6 +10,9 @@ tags:
 
 This is a post regarding `/dev/null` known as the blackhole of linux where everything we sent to is discarded. So, we will be looking into how we can discard the unnecessary messages from `stdout` and `stderr` during command execution that clutter the terminal. Also, to separate the streams into independent files.
 
+[Update: Understanding the file descriptors](/blog/file-descriptors/)
+There is a lot of confusion regarding the redirection and order of echo statements being printed in this blog. So, to solve those confusions the updated blog post has been made.
+
 ## Prerequisites:
 
 - Basic linux knowledge
