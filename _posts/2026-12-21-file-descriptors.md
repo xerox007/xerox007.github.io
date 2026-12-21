@@ -13,7 +13,7 @@ tags:
 When you first run redirections inside command substitution (`$(...)`), Bash can look like it is printing lines out of order. Once you picture file descriptors as sticky notes pointing to destinations—and remember _when_ Bash updates them—every single case clicks into place.
 
 This blog is the update to previous blog post where I had a lot of confusions regarding the redirection and the file descriptors and how it works
-[Bash Standard Output / Standard Error Redirection Guide](/blog/bash-stdout-stderr-redirection-guide/). This helps to clarify those confusions.
+[Bash Standard Output / Standard Error Redirection Guide](/blog/dev-null-stdout-stderr/). This helps to clarify those confusions.
 
 ## The Test Script
 
