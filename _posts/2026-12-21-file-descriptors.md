@@ -51,6 +51,22 @@ echo "the current version of foo is $(get_latest_version 2>log.txt 1>&2)"
 echo "the current version of foo is $(get_latest_version 1>&2 2>/dev/null)"
 ```
 
+## Where `fd 1` and `fd 2` Initially Point
+
+In this guide, both `fd 1` (`stdout`) and `fd 2` (`stderr`) initially point to your terminal device (for example, `/dev/pts/0`) only because you launched the script interactively from a terminal. Bash does not hard-code "the screen" as a default—every new command simply inherits a copy of whatever file descriptor table its parent process handed down.
+
+In other environments, those starting destinations are different:
+
+| Launch context                           | Initial `fd 1` (`stdout`)                                     | Initial `fd 2` (`stderr`)                         | Practical impact                                                                             |
+| :--------------------------------------- | :------------------------------------------------------------ | :------------------------------------------------ | :------------------------------------------------------------------------------------------- |
+| **Interactive terminal (this script)**   | Terminal device (e.g., `/dev/pts/0`)                          | Terminal device (e.g., `/dev/pts/0`)              | Unredirected output and errors appear live on screen.                                        |
+| **Inside `$(cmd)` command substitution** | Write end of a fresh `capture_pipe`                           | Cloned from parent's `fd 2` (terminal here)       | `stdout` is captured into memory; `stderr` still goes to the parent's `fd 2` target.         |
+| **Cron job**                             | Mail pipe or redirected log file (or `/dev/null` if silenced) | Same mail pipe or redirected log file             | Without explicit redirections, output is emailed or discarded instead of shown on a screen.  |
+| **`systemd` service**                    | System journal socket (or configured file/`null`)             | System journal socket (or configured file/`null`) | Lines go straight to `journalctl` unless overridden by `StandardOutput=` / `StandardError=`. |
+| **Script after `exec > run.log 2>&1`**   | `run.log`                                                     | `run.log`                                         | Every command run afterward inherits `run.log` as its starting target for both `1` and `2`.  |
+
+Because `N>&M` always copies whatever target is on descriptor `M` at that exact moment, `1>&2` never means "print to the screen"—it means "point `fd 1` wherever `fd 2` happens to be pointing right now."
+
 ## Five Core Rules Behind Every Result
 
 1. **File descriptors inherit from the parent, not a hard-coded "screen."** In an interactive terminal, both `fd 1` (`stdout`) and `fd 2` (`stderr`) start pointing at your terminal device (such as `/dev/pts/0`). In cron jobs or redirected scripts, they start pointing wherever the parent sent them.
